@@ -8,6 +8,23 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.10
+
+*November 2026.* A fix for tterminal closing itself when you open the
+lid, and removing a Flutter device from the Stack tab.
+
+- **No more crash when you open the lid.** tterminal could close itself a
+  second or two after the Mac woke up, taking your terminals with it. It
+  happened when a window reloaded while it was still waiting on the app, and
+  that case is now handled safely. If anything in the app ever does fail
+  unexpectedly, it now ends only the part that failed instead of the whole
+  app, and the cause is written to `~/Library/Logs/tterminal/panic.log`.
+
+- **Remove a Flutter device and pick another.** Each device on the Stack
+  tab's Services card now has an × that stops the app there and takes the
+  device off the card. If it was the device *Run* used last, *Run* asks you
+  to pick a device again instead of reopening the same simulator.
+
 ## v0.2.9
 
 *November 2026.* Watch Claude's subagents work live, fixes for a crash
@@ -70,11 +87,6 @@ and reliability pass.
   could take the whole app down when an agent or a build rewrote a file at
   the same moment. Those counts and the Changes diffs are now read in a
   separate git process, so a race only skips one refresh.
-
-- **Remove a Flutter device and pick another.** Each device on the Stack
-  tab's Services card now has an × that stops the app there and takes the
-  device off the card. If it was the device *Run* used last, *Run* asks you
-  to pick a device again instead of reopening the same simulator.
 
 - **No more blank window after sleep.** Coming back to a Mac that slept
   (seen on a nearly empty battery) could leave the window showing nothing
