@@ -8,6 +8,34 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.11
+
+*November 2026.* Agents redraw properly when you return to them, and light
+mode and colors are fixed throughout.
+
+- **Agents look whole when you come back to them.** After a long session,
+  returning to a Claude or Codex pane could show it with the prompt box's
+  borders and the footer missing until you restarted the agent. tterminal
+  now asks the agent to redraw its full screen when the pane is shown again.
+
+- **Terminals follow light and dark mode.** The default terminal colors are
+  now *Follow app theme*: a dark slate terminal in dark mode and a white one
+  in light mode, switching when the app does. Before, the default was a black
+  terminal even in light mode. If you had picked *Inkwell OLED* on purpose,
+  choose it again in Settings › Terminal. Dim grey text, find highlights and
+  the active pane tab are also easier to read on every theme.
+
+- **Light mode looks right from the first frame.** tterminal no longer
+  flashes dark before switching to light at startup. The window's title bar,
+  dropdown menus and scrollbars follow the theme you picked in tterminal
+  rather than the macOS setting, dialogs and menus sit above the page in
+  light mode instead of below it, and changing the theme updates every open
+  window at once.
+
+- **Easier-to-read colors throughout.** Secondary text, placeholders, status
+  labels and badges, buttons and toggles now meet standard contrast in both
+  light and dark mode.
+
 ## v0.2.10
 
 *November 2026.* A fix for tterminal closing itself when you open the
