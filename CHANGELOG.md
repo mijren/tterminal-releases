@@ -8,6 +8,84 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.12
+
+*December 2026.* Firebase, device tools and link checks for Flutter apps;
+failed jobs, scheduler and .env keys for Laravel; History tab is back
+
+- **Tell your simulators apart.** The device list showed every simulator
+  as *iPhone 18 Pro*. Each one now shows its iOS version (*iOS 27.2*), and
+  says *in use by* and the project's name when another project's app runs
+  on it, so you can pick a free one.
+
+- **Health stops asking to send what's already fixed.** After an agent's
+  turn, the line at the top of Health kept offering *Send to Claude* even
+  when you had fixed the failures and every row was green. It now drops each
+  failure once that check passes again, and disappears when nothing is left.
+
+- **Find out why a link opens Safari instead of your app.** In *Open a
+  link…*, an `https` link gets a *Check setup* button. It checks that your
+  app claims the domain, that the domain serves its link file, that the file
+  names your app (with the right team) and opens that path, and, on iOS,
+  that Apple's copy of the file matches. Each problem comes with the fix.
+
+- **Failed jobs, the scheduler and missing .env keys for Laravel.** Health
+  in the Stack tab has three new rows. *Failed jobs* turns red when queue
+  jobs fail, lists the newest with Retry and Forget, and can hand them to
+  your agent; it checks again after each agent turn. *Scheduler* lists your
+  scheduled tasks with when each runs next, and *Run now* runs one at once.
+  *Env keys* names the keys in `.env.example` that your `.env` is missing.
+  Each can be switched off or rescheduled in Project settings › Stack. They
+  read your app's state, so they never run with the checks before a pull
+  request, and checking them never runs a task or retries a job.
+
+- **Device tools for Flutter apps.** The wrench on a running device opens a
+  link in the app (test deep links), switches the app to Arabic or English,
+  sets a clean 9:41 status bar for screenshots, resets permissions, or gives
+  the app a fresh start. Works on iOS simulators and Android devices.
+
+- **Test pushes on the iOS simulator, and plain-language reasons.** On an
+  iPhone simulator, *Send a test push* now goes straight to the simulator,
+  so it works even without an FCM token or Firebase. That route checks how
+  your app shows a notification, not real delivery: test that on an Android
+  emulator or a real iPhone, where the push goes through Firebase. When a Firebase button
+  is off, the device card now says why: the app doesn't use App Check, has
+  no debug provider, or never prints its FCM token.
+
+- **Firebase without the Console.** When a Flutter app prints its App
+  Check debug token, the key button on the device now offers *Register in
+  Firebase*: tterminal adds the token to the right Firebase app, named after
+  the device and the day. The bell button sends a test push (title, body,
+  deep link) to the device's FCM token, and Android devices get a switch for
+  Analytics DebugView. tterminal uses your existing `firebase login`, and
+  agents can do the same through two new MCP tools.
+
+- **See what was committed, without leaving tterminal.** The review card at
+  the top of the Stack tab now lists every commit you're about to push or
+  review, not just three: *Show all* expands the list and marks the ones
+  you already reviewed. Click any commit to open its changes as a tab.
+
+- **A History tab is back.** Column 3 has a third tab, History, with the
+  workspace's commits newest first: a feature's own commits since its base,
+  or the whole history on the main checkout. Commits you haven't pushed sit
+  at the top, the rest are grouped by day, and releases show their version.
+  Filter by message, load older commits 50 at a time, and click one to see
+  its changes. `⌘3` now cycles Stack → Changes → History.
+
+- **Fixing a merge conflict takes you back to Merge.** After an agent
+  resolved a conflict on a feature with an open pull request, the card could
+  start over at Checks and offer *Create pull request* again, with no way to
+  reach Merge. Now the feature remembers its PR: once the fix is pushed and
+  GitHub says it merges cleanly, the card goes straight back to *Merge*.
+  *Update from main* on a feature with a pull request now also pushes the
+  updated branch, so Merge merges what you see. Features already stuck this
+  way recover the next time you open them, and a PR closed on GitHub lets
+  you open a new one.
+
+- **The review card's buttons stay inside the card.** In a narrow column,
+  *Create pull request* could stick out past the card's edge. Now the
+  smaller button beside it shortens its label instead.
+
 ## v0.2.11
 
 *November 2026.* Agents redraw properly when you return to them, and light
