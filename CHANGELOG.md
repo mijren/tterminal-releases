@@ -8,6 +8,39 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.13
+
+*December 2026.* Group projects into collections in the sidebar, and a
+calmer Laravel Health card.
+
+- **Collections in the sidebar.** Group related projects, like a product's
+  website, app and admin, or a folder of packages, into a collection: the
+  new folder button at the bottom of the sidebar opens a dialog where you
+  name it and tick its projects. Each collection shows
+  its running projects first and folds the rest into one *N inactive* row.
+  Click a collection's chevron to fold it to one line, which still shows a
+  dot for each running project. Drag a collection to reorder it, drag a
+  project under a collection to move it there, or use *Move to collection*
+  on a project's row. Double-click a collection's name to edit it, and an
+  empty one offers *add projects*. *From a folder…* in the dialog adds every
+  project inside a folder (say `~/Sites/Packages`) in one
+  go: anything with git, a project file such as `package.json` or
+  `requirements.txt`, or code files of its own, while folders of only images
+  or data are skipped. Until you make a collection, the sidebar looks as it did.
+- **Laravel's Health card is back to its core checks.** The Env keys,
+  Failed jobs and Scheduler rows are gone, along with their switches in
+  Project settings › Stack: Health shows Migrations, Tests and Pint again.
+  Opening a project no longer reads `.env`, `queue:failed` or
+  `schedule:list`. `env_keys`, `failed_jobs` or `schedule` entries left in a
+  project's config are ignored.
+- **Removing a project no longer reloads the window.** Removing the project
+  you had open used to blank the window behind a loading screen and rebuild
+  everything; tterminal now switches to your next project in place.
+- **Tests no longer turn red after a commit.** When an agent committed its
+  work, the tests that run after its turn found no changed files to test, and
+  Health showed Tests as *didn't finish · exit 0* in place of the passing
+  result. A run that tests nothing now leaves the last result as it was.
+
 ## v0.2.12
 
 *December 2026.* Firebase, device tools and link checks for Flutter apps;
