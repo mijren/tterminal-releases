@@ -8,6 +8,18 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.14
+
+*December 2026.* See and switch branches from the Stack panel.
+
+- **See and switch branches from the Stack panel.** Click the branch name at
+  the top of the Stack panel (*⎇ main*) to see your other branches, newest
+  first, with their last commit, plus the ones that exist only on GitHub.
+  Click one to switch to it. A branch you're working on as a feature opens
+  that feature instead. If you have uncommitted changes, tterminal asks you
+  to commit or stash them first, so nothing gets carried over by surprise.
+  *Fetch* checks GitHub for branches pushed from elsewhere.
+
 ## v0.2.13
 
 *December 2026.* Group projects into collections in the sidebar, and a
