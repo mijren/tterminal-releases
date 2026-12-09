@@ -8,6 +8,22 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.18
+
+*December 2026.* Servers stop on force-quit, and Laravel output looks right
+again
+
+- **Servers stop even when tterminal is force-quit.** If the app crashed or
+  was force-quit, the dev servers it started (Next.js, Laravel, Flutter and
+  terminals' processes) used to keep running, holding their ports, until you
+  opened tterminal again. A small watchdog now stops them the moment the app
+  goes away, however it goes away.
+- **Terminals no longer pretend to be an AI agent.** When tterminal was
+  started from an AI agent's session (for example Claude Code), its
+  terminals inherited that agent's markers, and tools that check for agents
+  changed their output: Laravel's artisan and Prompts commands came out plain,
+  with no boxes or colors. Those markers are now dropped at launch.
+
 ## v0.2.17
 
 *December 2026.* Laravel's colored badges read again on a light terminal
