@@ -8,6 +8,16 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.17
+
+*December 2026.* Laravel's colored badges read again on a light terminal
+
+- **Colored badges read again on a light terminal.** Laravel's ` INFO `,
+  ` DONE ` and ` FAIL ` badges (and any white-on-color output) showed dark grey
+  text on a light terminal. White now stays white on colored blocks in the
+  Slate Sky Light, Inkwell Paper and GitHub Light themes, and plain white text
+  on the white page is still darkened automatically so it stays readable.
+
 ## v0.2.16
 
 *December 2026.* Fixes 0.2.15 closing immediately on launch
