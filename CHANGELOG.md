@@ -8,6 +8,15 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.16
+
+*December 2026.* Fixes 0.2.15 closing immediately on launch
+
+- **The app opens again.** 0.2.15 quit the moment it started, because it
+  looked for its Git library in a Homebrew folder instead of carrying its
+  own. The Git library is now built into the app, so it no longer depends on
+  anything installed on your Mac.
+
 ## v0.2.15
 
 *December 2026.* Agent worktrees are watch-only, Rust and Go kits, a new
