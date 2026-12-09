@@ -8,6 +8,46 @@ description: Product updates, release highlights, and upgrade notes for ttermina
 Notable changes to tterminal, written for the people who use it: what changed,
 why it matters, and whether you need to do anything after updating.
 
+## v0.2.15
+
+*December 2026.* Agent worktrees are watch-only, Rust and Go kits, a new
+start page, and merges wait for your OK
+
+- **Worktrees an agent makes no longer start your stack.** When an agent
+  (Claude or Codex) makes its own worktree (to cherry-pick or test something on the side), the
+  row under your project now opens the live agent view, showing what that
+  agent is doing, instead of installing dependencies and starting the dev
+  server as if it were a new branch of yours. This covers worktrees made in
+  an agent's scratch folder too, not only subagent worktrees, and Codex's
+  worktrees as well as Claude's: the view reads either agent's session log
+  to show its commands, edits and messages. Right-click →
+  *Adopt* still turns one into a normal workspace.
+- **Laravel for Rust and Laravel for Go.** Apps made with Laravel's new Rust
+  and Go frameworks get their own Stack kit: `laravel dev` starts the server,
+  queue worker and Vite when you open the project, and ⌘J has Migrate,
+  Routes, Build assets and the rest. Health checks the code with clippy or
+  `go vet`, runs `cargo test` or `go test`, and checks formatting, after each
+  agent turn and before a pull request, the same way it does for your other
+  stacks. When Laravel Herd serves the app (a parked or linked folder, or
+  a Herd proxy to its port), the Stack card and ⌘J O open its `.test`
+  domain. New project can create them too (it needs the new Laravel
+  installer from laravel.com).
+- **Rust and Go projects.** Any Cargo or Go project now gets the same Health
+  checks (clippy or `go vet`, tests, formatting), a Run button for
+  `cargo run` / `go run .` (it doesn't start on its own), and Build and Tidy
+  shortcuts. New project has plain Rust and Go starters as well.
+- **Projects open on a clean start page, not the Plan.** Opening a project,
+  or closing its last tab, now shows a centered page with **Terminal**,
+  **Claude** and **Codex** (press T, C or X) and *Run a command…* (⌘J).
+  The Plan and Messages tabs are still there and open when you click them.
+- **The Orchestrator is gone; shipping is open to every agent.** The **+**
+  menu's *Orchestrator* row and its role in Project settings › Agents are
+  removed. Any Claude or Codex agent running in your project can now check a
+  feature's status, run its checks, open its pull request, and merge or
+  archive it. An agent never merges on its own: a **Merge** dialog opens
+  in the app and nothing merges until you click it. Asking for a new
+  feature branch always opens the New feature dialog for you to confirm.
+
 ## v0.2.14
 
 *December 2026.* See and switch branches from the Stack panel.
